@@ -1,0 +1,18 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Generated/derived data — regenerate by running main.py
+*.parquet
+
+# OS junk
+.DS_Store
+
+# Editor settings
+.vscode/
+.idea/
