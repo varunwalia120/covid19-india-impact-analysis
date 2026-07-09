@@ -181,9 +181,9 @@ print(national_timeline[(national_timeline['date'] >= '2021-10-28') & (national_
 # STEP 8: Add derived columns
 
 def assign_wave(date):
-    if date <= pd.Timestamp('2020-12-31'):
+    if date <= pd.Timestamp('2021-02-14'):
         return 'Wave 1'
-    elif date <= pd.Timestamp('2021-09-30'):
+    elif date <= pd.Timestamp('2021-07-31'):
         return 'Wave 2'
     elif date >= pd.Timestamp('2021-12-01'):
         return 'Wave 3'

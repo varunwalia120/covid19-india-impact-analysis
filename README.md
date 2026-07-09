@@ -30,6 +30,13 @@ This project stitches together five separate public data sources to analyze:
 
 **Population normalization** uses a single fixed 2022 population estimate (RGI/UIDAI projected figures) applied across the full Jan 2020–2022 window, rather than year-by-year population changes. This is standard practice for per-capita COVID metrics; the effect of not adjusting year-to-year is small.
 
+## EDA Findings (Week 2)
+
+- **Wave 2 (Delta) was decisively India's worst wave** — peak of 414,280 daily cases on 2021-05-06, versus 97,860 for Wave 1 (2020-09-16) and 302,157 for Wave 3 (2022-01-23). Wave 2 also carried the highest death toll (268,615) and the daily peak death count (6,139).
+- **Wave 3 (Omicron) spread faster but was markedly less deadly** — case fatality rate of 0.64%, well below Wave 2's 1.30% and Wave 1's 1.42%, consistent with the broadly documented Omicron pattern of higher transmissibility and lower severity.
+- **Raw case counts and per-capita rates tell different stories.** Maharashtra and Kerala top the raw case count ranking (6.6M and 5.0M respectively) partly due to population size, but the per-capita ranking is led by Lakshadweep (~15% of its population infected) and Kerala — with Delhi and Goa also ranking far higher per-capita than their raw-count position would suggest.
+- **Kerala's case trajectory diverged from the rest of India** — it continued reporting tens of thousands of daily cases well into the "inter-wave lull" period (August–September 2021), after most other states' Wave 2 had subsided.
+
 ## Pipeline
 
 `main.py` runs the full data cleaning pipeline:
@@ -45,27 +52,43 @@ This project stitches together five separate public data sources to analyze:
 9. Add derived columns (wave labels, case fatality rate, test positivity rate)
 10. Validate output (cross-check state-summed totals against national totals) and save cleaned files
 
+`eda.py` runs the Week 2 exploratory analysis:
+
+1. Load cleaned parquet files
+2. National timeline visualization
+3. Wave segmentation summary table
+4. Wave overlay comparison (normalized "days since wave start")
+5. State-wise severity ranking (raw count and per-capita)
+6. Choropleth-ready state comparison data
+7. Testing positivity trends (national and state-wise)
+
 ### Running it
 
 ```bash
-pip install pandas pyarrow
+pip install pandas pyarrow matplotlib
 python main.py
+python eda.py
 ```
 
-Outputs three cleaned files:
+**`main.py` outputs:**
 - `state_master_cleaned.parquet` — state-wise daily cases, deaths, testing, vaccination, and policy stringency
 - `national_timeline_cleaned.parquet` — stitched national daily case/death series, Jan 2020 – 2023
 - `vaccination_gender_snapshot_cleaned.parquet` — one-time gender-split vaccination snapshot
 
+**`eda.py` outputs:**
+- `national_timeline.png`, `wave_overlay_comparison.png`, `state_ranking_bar.png`, `positivity_vs_cases.png`, `state_positivity_comparison.png` — charts
+- `wave_summary.csv`, `state_severity_ranking.csv`, `choropleth_data.csv` — supporting tables (regenerable, not committed)
+
 ## Tech Stack
 
-Python, pandas, (Streamlit dashboard — in progress)
+Python, pandas, matplotlib, (Streamlit dashboard — in progress)
 
 ## Status
 
 - [x] Data collection & sourcing
 - [x] Data cleaning pipeline
-- [ ] Exploratory data analysis (wave comparison, state rankings, positivity trends)
+- [x] Exploratory data analysis (wave comparison, state rankings, testing positivity)
+- [ ] Vaccination + policy overlay (Week 3)
 - [ ] Streamlit dashboard
 - [ ] Write-up
 

@@ -10,6 +10,11 @@ env/
 # Generated/derived data — regenerate by running main.py
 *.parquet
 
+# EDA-generated CSVs — regenerate by running eda.py
+wave_summary.csv
+state_severity_ranking.csv
+choropleth_data.csv
+
 # OS junk
 .DS_Store
 
