@@ -7,11 +7,8 @@ venv/
 .venv/
 env/
 
-# Generated/derived data — regenerate by running main.py
-*.parquet
-
 # EDA-generated CSVs — regenerate by running eda.py / vaccination_policy_analysis.py
-wave_summary.csv
+# (keeping wave_summary.csv though — Streamlit's Wave Analysis page reads it directly)
 state_severity_ranking.csv
 choropleth_data.csv
 vaccination_coverage_ranking.csv
