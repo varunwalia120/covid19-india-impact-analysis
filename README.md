@@ -102,9 +102,15 @@ python vaccination_policy_analysis.py
 - `vaccination_rollout_by_state.png`, `dose_gap_by_state.png`, `vaccination_coverage_by_state.png`, `stringency_vs_cases.png`, `stringency_annotated.png` — charts
 - `vaccination_coverage_ranking.csv` — supporting table (regenerable, not committed)
 
+## Live Dashboard
+
+**[covid19-india-impact-analysis.streamlit.app](https://covid19-india-impact-analysis-2ayutn8qxhkupagnmrxhgi.streamlit.app/)**
+
+5 pages: Overview, State Comparison, Wave Analysis, Vaccination Rollout, Policy Overlay.
+
 ## Tech Stack
 
-Python, pandas, matplotlib, (Streamlit dashboard — in progress)
+Python, pandas, matplotlib, plotly, Streamlit
 
 ## Status
 
@@ -112,7 +118,7 @@ Python, pandas, matplotlib, (Streamlit dashboard — in progress)
 - [x] Data cleaning pipeline
 - [x] Exploratory data analysis (wave comparison, state rankings, testing positivity)
 - [x] Vaccination + policy overlay
-- [ ] Streamlit dashboard
+- [x] Streamlit dashboard (deployed)
 - [ ] Write-up
 
 ## Author
